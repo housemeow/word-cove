@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 570" preserveAspectRatio="none">
+<defs><path id="fish" d="M0 0Q11-11 24-2L32-7L31 7L24 2Q11 11 0 0Z"/><g id="kelp"><path d="M0 0Q6-34-25-74Q-42-43-11-20Q-10-58 1-118Q26-99-1-59L-2-6Q4-63 34-80Q39-41 12-27L6 0Z"/><path d="M0 0Q-9-30-15-36M-7-13L0-92" fill="none" stroke="#047b8a" stroke-width="2"/></g></defs>
+<path d="M12-10H75L8 324H-30M90-10H111L28 257M275-10H360L129 387" fill="#a6ffed" opacity=".056"/>
+<g fill="none" stroke="#bafaf3" opacity=".21" stroke-width="1.6"><circle cx="18" cy="260" r="7"/><circle cx="30" cy="246" r="3"/><circle cx="382" cy="338" r="8"/><circle cx="393" cy="320" r="4"/><circle cx="116" cy="342" r="4"/><circle cx="133" cy="331" r="2"/></g>
+<g fill="#072f61" opacity=".22"><use href="#fish" x="315" y="265"/><use href="#fish" x="355" y="249"/><use href="#fish" x="367" y="274"/><use href="#fish" transform="translate(108 311) scale(-.7 .7)"/><use href="#fish" transform="translate(81 325) scale(-.5 .5)"/></g>
+<path fill="#053e62" d="M0 476Q30 461 102 511T278 512T420 475V570H0Z"/>
+<g fill="#138197"><use href="#kelp" transform="translate(13 501) rotate(8)"/><use href="#kelp" transform="translate(395 515) rotate(-5) scale(.78)"/></g>
+<path d="M0 489Q50 492 113 529T295 523T420 497V570H0Z" fill="#0a3453"/>
+<g stroke="#d97c6d" stroke-linecap="round" fill="none" stroke-width="7"><path d="M409 503L409 438M409 477Q387 476 387 451M409 460Q424 459 423 446M388 465Q374 464 372 454"/></g>
+</svg>

@@ -1,0 +1,19 @@
+{
+  "name": "Word Cove 潮灣單字",
+  "short_name": "潮灣單字",
+  "lang": "zh-Hant-TW",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#075578",
+  "theme_color": "#84dbed",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "id": "./",
+  "scope": "./",
+  "description": "用英文單字玩分類接龍，查字、收藏，再練習。"
+}
