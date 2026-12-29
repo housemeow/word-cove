@@ -1,11 +1,21 @@
 
 const scope=self.registration.scope;
 const prefix="word-cove:"+scope+":";
-const name=prefix+"11b4bb9952f0";
+const name=prefix+"23a4b724d7e3";
 const local=p=>new URL(p,scope).href;
-const files=["CMU-LICENSE.txt","assets/fredoka-latin-600-normal-BEd2Q0bz.woff2","assets/index-Ct7Ucmrk.css","assets/index-D7i0JHcR.js","assets/nunito-latin-800-normal-LYciruku.woff2","bay.svg","credits.txt","depths.svg","icon.png","images/thumbs/coffee.jpg","images/thumbs/dolphin.jpg","images/thumbs/grape.jpg","images/thumbs/jasmine.jpg","images/thumbs/peach.jpg","images/thumbs/rose.jpg","images/thumbs/whale.jpg","index.html","manifest.webmanifest","shell.svg"].map(local);
+const files=["CMU-LICENSE.txt","assets/fredoka-latin-600-normal-BEd2Q0bz.woff2","assets/index-BprKzz2O.js","assets/index-Dn1exANs.css","assets/nunito-latin-800-normal-LYciruku.woff2","bay.svg","credits.txt","depths.svg","icon.png","images/thumbs/coffee.jpg","images/thumbs/dolphin.jpg","images/thumbs/grape.jpg","images/thumbs/jasmine.jpg","images/thumbs/peach.jpg","images/thumbs/rose.jpg","images/thumbs/whale.jpg","index.html","manifest.webmanifest","shell.svg"].map(local);
 self.addEventListener("install", event=>{
- event.waitUntil(caches.open(name).then(cache=>cache.addAll(files.map(url=>new Request(url,{cache:"reload"})))));
+ event.waitUntil(caches.open(name).then(async cache=>{
+   await cache.addAll(files.map(url=>new Request(url,{cache:"reload"})));
+   const page=await cache.match(local("index.html"));
+   if(!page || !(await page.text()).includes('name="word-cove-build" content="1.1.0 · 23A4B7"')){
+     await caches.delete(name);
+     throw Error("Incomplete release");
+   }
+ }));
+});
+self.addEventListener("message",event=>{
+ if(event.data==="word-cove:activate") event.waitUntil(self.skipWaiting());
 });
 self.addEventListener("activate",event=>{
  event.waitUntil(Promise.all([
