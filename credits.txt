@@ -1,6 +1,6 @@
 Word Cove
 遊戲、自編詞卡、海灣插畫、程式合成音效為本專案製作。
-新增高階詞卡的中文釋義和英中例句由 AI 為 Word Cove 編寫。以下分級僅參考拼字和詞性，未經考試機構認證。
+高階詞卡的中文釋義、英中例句及新增的多義詞例句由 AI 為 Word Cove 編寫。以下分級僅參考拼字和詞性，未經考試機構認證。
 
 A1–B2 分級索引（選取詞目、展開拼寫、標準化詞性）
 The CEFR-J Wordlist Version 1.6. Compiled by Yukio Tono, Tokyo University of Foreign Studies. Retrieved from https://www.cefr-j.org/data/CEFRJ_wordlist_ver1.6.zip on 29/12/2026.
