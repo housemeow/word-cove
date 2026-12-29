@@ -1,18 +1,44 @@
 
 const scope=self.registration.scope;
 const prefix="word-cove:"+scope+":";
-const name=prefix+"23a4b724d7e3";
+const name=prefix+"7ca866d2cc44";
 const local=p=>new URL(p,scope).href;
-const files=["CMU-LICENSE.txt","assets/fredoka-latin-600-normal-BEd2Q0bz.woff2","assets/index-BprKzz2O.js","assets/index-Dn1exANs.css","assets/nunito-latin-800-normal-LYciruku.woff2","bay.svg","credits.txt","depths.svg","icon.png","images/thumbs/coffee.jpg","images/thumbs/dolphin.jpg","images/thumbs/grape.jpg","images/thumbs/jasmine.jpg","images/thumbs/peach.jpg","images/thumbs/rose.jpg","images/thumbs/whale.jpg","index.html","manifest.webmanifest","shell.svg"].map(local);
-self.addEventListener("install", event=>{
- event.waitUntil(caches.open(name).then(async cache=>{
-   await cache.addAll(files.map(url=>new Request(url,{cache:"reload"})));
-   const page=await cache.match(local("index.html"));
-   if(!page || !(await page.text()).includes('name="word-cove-build" content="1.1.0 · 23A4B7"')){
+const files=["CMU-LICENSE.txt","assets/fredoka-latin-600-normal-BEd2Q0bz.woff2","assets/index-CvqFtZPV.js","assets/index-Dn1exANs.css","assets/nunito-latin-800-normal-LYciruku.woff2","bay.svg","credits.txt","depths.svg","icon.png","images/thumbs/coffee.jpg","images/thumbs/dolphin.jpg","images/thumbs/grape.jpg","images/thumbs/jasmine.jpg","images/thumbs/peach.jpg","images/thumbs/rose.jpg","images/thumbs/whale.jpg","index.html","manifest.webmanifest","shell.svg"].map(local);
+const entry=local("index.html");
+const matchesBuild=async response=>response && response.ok &&
+  (await response.text()).includes('name="word-cove-build" content="1.1.1 · 7CA866"');
+
+// Only the pre-updater Word Cove shell has no way to request activation.
+// Do not navigate a live game or touch the IndexedDB progress store.
+async function legacyShell(){
+  if(!self.registration.active) return false;
+  for(const key of await caches.keys()){
+    if(key===name || !key.startsWith(prefix)) continue;
+    const previous=await caches.match(entry,{cacheName:key});
+    if(!previous) continue;
+    const html=await previous.text();
+    if(html.includes("<title>Word Cove · 潮灣單字</title>") &&
+       !html.includes('name="word-cove-build"')) return true;
+  }
+  return false;
+}
+self.addEventListener("install",event=>{
+ event.waitUntil((async()=>{
+   const cache=await caches.open(name);
+   try{
+     await cache.addAll(files.map(url=>new Request(url,{cache:"reload"})));
+     if(!await matchesBuild(await cache.match(entry))){
+       // An edge cache may still serve the last HTML after sw.js has changed.
+       const fresh=await fetch(entry+"?build=7ca866d2cc44",{cache:"no-store",redirect:"error"});
+       if(!await matchesBuild(fresh.clone())) throw Error("Incomplete release");
+       await cache.put(entry,fresh);
+     }
+   }catch(error){
      await caches.delete(name);
-     throw Error("Incomplete release");
+     throw error;
    }
- }));
+   if(await legacyShell()) await self.skipWaiting();
+ })());
 });
 self.addEventListener("message",event=>{
  if(event.data==="word-cove:activate") event.waitUntil(self.skipWaiting());
