@@ -1,9 +1,9 @@
 
 const scope=self.registration.scope;
 const prefix="word-cove:"+scope+":";
-const name=prefix+"1729c139e2c3";
+const name=prefix+"f540000c3a1f";
 const local=p=>new URL(p,scope).href;
-const files=["CMU-LICENSE.txt","assets/fredoka-latin-600-normal-BEd2Q0bz.woff2","assets/index-D3W6h0Wh.js","assets/index-KzpcWjoc.css","assets/nunito-latin-800-normal-LYciruku.woff2","bay.svg","credits.txt","depths.svg","icon.png","images/thumbs/coffee.jpg","images/thumbs/dolphin.jpg","images/thumbs/grape.jpg","images/thumbs/jasmine.jpg","images/thumbs/peach.jpg","images/thumbs/rose.jpg","images/thumbs/whale.jpg","index.html","manifest.webmanifest","shell.svg"].map(local);
+const files=["CMU-LICENSE.txt","assets/fredoka-latin-600-normal-BEd2Q0bz.woff2","assets/index-BeFoqT-B.js","assets/index-DaELDDJO.css","assets/nunito-latin-800-normal-LYciruku.woff2","bay.svg","credits.txt","depths.svg","icon.png","images/thumbs/coffee.jpg","images/thumbs/dolphin.jpg","images/thumbs/grape.jpg","images/thumbs/jasmine.jpg","images/thumbs/peach.jpg","images/thumbs/rose.jpg","images/thumbs/whale.jpg","index.html","manifest.webmanifest","shell.svg"].map(local);
 self.addEventListener("install", event=>{
  event.waitUntil(caches.open(name).then(cache=>cache.addAll(files.map(url=>new Request(url,{cache:"reload"})))));
 });
