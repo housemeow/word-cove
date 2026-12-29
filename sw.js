@@ -1,12 +1,12 @@
 
 const scope=self.registration.scope;
 const prefix="word-cove:"+scope+":";
-const name=prefix+"7ca866d2cc44";
+const name=prefix+"032dddfba041";
 const local=p=>new URL(p,scope).href;
-const files=["CMU-LICENSE.txt","assets/fredoka-latin-600-normal-BEd2Q0bz.woff2","assets/index-CvqFtZPV.js","assets/index-Dn1exANs.css","assets/nunito-latin-800-normal-LYciruku.woff2","bay.svg","credits.txt","depths.svg","icon.png","images/thumbs/coffee.jpg","images/thumbs/dolphin.jpg","images/thumbs/grape.jpg","images/thumbs/jasmine.jpg","images/thumbs/peach.jpg","images/thumbs/rose.jpg","images/thumbs/whale.jpg","index.html","manifest.webmanifest","shell.svg"].map(local);
+const files=["CMU-LICENSE.txt","assets/fredoka-latin-600-normal-BEd2Q0bz.woff2","assets/index-CX679RzC.js","assets/index-FNV-9ac8.css","assets/nunito-latin-800-normal-LYciruku.woff2","bay.svg","credits.txt","depths.svg","icon.png","images/thumbs/coffee.jpg","images/thumbs/dolphin.jpg","images/thumbs/grape.jpg","images/thumbs/jasmine.jpg","images/thumbs/peach.jpg","images/thumbs/rose.jpg","images/thumbs/whale.jpg","index.html","manifest.webmanifest","shell.svg"].map(local);
 const entry=local("index.html");
 const matchesBuild=async response=>response && response.ok &&
-  (await response.text()).includes('name="word-cove-build" content="1.1.1 · 7CA866"');
+  (await response.text()).includes('name="word-cove-build" content="1.2.0 · 032DDD"');
 
 // Only the pre-updater Word Cove shell has no way to request activation.
 // Do not navigate a live game or touch the IndexedDB progress store.
@@ -29,7 +29,7 @@ self.addEventListener("install",event=>{
      await cache.addAll(files.map(url=>new Request(url,{cache:"reload"})));
      if(!await matchesBuild(await cache.match(entry))){
        // An edge cache may still serve the last HTML after sw.js has changed.
-       const fresh=await fetch(entry+"?build=7ca866d2cc44",{cache:"no-store",redirect:"error"});
+       const fresh=await fetch(entry+"?build=032dddfba041",{cache:"no-store",redirect:"error"});
        if(!await matchesBuild(fresh.clone())) throw Error("Incomplete release");
        await cache.put(entry,fresh);
      }
