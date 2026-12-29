@@ -1,5 +1,16 @@
-Word Cove 1.0
+Word Cove
 遊戲、自編詞卡、海灣插畫、程式合成音效為本專案製作。
+新增高階詞卡的中文釋義和英中例句由 AI 為 Word Cove 編寫。以下分級僅參考拼字和詞性，未經考試機構認證。
+
+A1–B2 分級索引（選取詞目、展開拼寫、標準化詞性）
+The CEFR-J Wordlist Version 1.6. Compiled by Yukio Tono, Tokyo University of Foreign Studies. Retrieved from https://www.cefr-j.org/data/CEFRJ_wordlist_ver1.6.zip on 29/12/2026.
+Copyright Tono Laboratory, TUFS. https://www.cefr-j.org/download_eng.html
+
+C1–C2 分級索引（選取詞目、標準化詞性及拼寫，與其他分級分開保存）
+Octanove Vocabulary Profile C1/C2 v1.0, Octanove Labs. https://github.com/openlanguageprofiles/olp-en-cefrj/blob/master/octanove-vocabulary-profile-c1c2-1.0.csv
+Original and adapted C1/C2 data shared under CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+These datasets are provided without warranty.
+
 FreeDict+WikDict eng-zho 2026.12.07 · Copyright (C) 2002-2026 Wiktionary contributors, Copyright (C) 2014-2026 Karl Bartel (WikDict), CC BY-SA 4.0. https://download.freedict.org/dictionaries/eng-zho/2026.12.07/ · DBnary (Gilles Sérasset, 2015) https://doi.org/10.3233/SW-140147 · https://en.wiktionary.org/wiki/ + 詞條。
 延伸詞庫 lex.json：中文維基詞典貢獻者，透過 Kaikki.org / Wiktextract (Tatu Ylönen) 擷取
 https://kaikki.org/zhwiktionary/index.html
