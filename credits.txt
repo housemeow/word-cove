@@ -2,6 +2,10 @@ Word Cove
 遊戲、自編詞卡、海灣插畫、程式合成音效為本專案製作。
 高階詞卡的中文釋義、英中例句及新增的多義詞例句由 AI 為 Word Cove 編寫。以下分級僅參考拼字和詞性，未經考試機構認證。
 
+收牌離線美式語音為 Piper en_US-ljspeech-medium 合成，非真人錄音。網站只包含由本專案文字產生的音訊。
+https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/ljspeech/medium/MODEL_CARD
+The LJ Speech Dataset, Keith Ito and Linda Johnson. https://keithito.com/LJ-Speech-Dataset/
+
 A1–B2 分級索引（選取詞目、展開拼寫、標準化詞性）
 The CEFR-J Wordlist Version 1.6. Compiled by Yukio Tono, Tokyo University of Foreign Studies. Retrieved from https://www.cefr-j.org/data/CEFRJ_wordlist_ver1.6.zip on 29/12/2026.
 Copyright Tono Laboratory, TUFS. https://www.cefr-j.org/download_eng.html
