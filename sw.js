@@ -1,12 +1,12 @@
 
 const scope=self.registration.scope;
 const prefix="word-cove:"+scope+":";
-const name=prefix+"6041be162809";
+const name=prefix+"a27aa2d892f3";
 const local=p=>new URL(p,scope).href;
-const files=["CMU-LICENSE.txt","assets/fredoka-latin-600-normal-BEd2Q0bz.woff2","assets/index-By8xGRPT.js","assets/index-D5rSqfLm.css","assets/nunito-latin-800-normal-LYciruku.woff2","bay.svg","credits.txt","depths.svg","icon.png","images/thumbs/coffee.jpg","images/thumbs/dolphin.jpg","images/thumbs/grape.jpg","images/thumbs/jasmine.jpg","images/thumbs/peach.jpg","images/thumbs/rose.jpg","images/thumbs/whale.jpg","index.html","manifest.webmanifest","shell.svg","voice-a1e9badeb8f4.bin"].map(local);
+const files=["CMU-LICENSE.txt","assets/fredoka-latin-600-normal-BEd2Q0bz.woff2","assets/index-D5rSqfLm.css","assets/index-E0leltS2.js","assets/nunito-latin-800-normal-LYciruku.woff2","bay.svg","credits.txt","depths.svg","icon.png","images/thumbs/coffee.jpg","images/thumbs/dolphin.jpg","images/thumbs/grape.jpg","images/thumbs/jasmine.jpg","images/thumbs/peach.jpg","images/thumbs/rose.jpg","images/thumbs/whale.jpg","index.html","manifest.webmanifest","shell.svg","voice-a1e9badeb8f4.bin"].map(local);
 const entry=local("index.html");
 const matchesBuild=async response=>response && response.ok &&
-  (await response.text()).includes('name="word-cove-build" content="1.4.13 · 6041BE"');
+  (await response.text()).includes('name="word-cove-build" content="1.4.14 · A27AA2"');
 
 // Only the pre-updater Word Cove shell has no way to request activation.
 // Do not navigate a live game or touch the IndexedDB progress store.
@@ -29,7 +29,7 @@ self.addEventListener("install",event=>{
      await cache.addAll(files.map(url=>new Request(url,{cache:"reload"})));
      if(!await matchesBuild(await cache.match(entry))){
        // An edge cache may still serve the last HTML after sw.js has changed.
-       const fresh=await fetch(entry+"?build=6041be162809",{cache:"no-store",redirect:"error"});
+       const fresh=await fetch(entry+"?build=a27aa2d892f3",{cache:"no-store",redirect:"error"});
        if(!await matchesBuild(fresh.clone())) throw Error("Incomplete release");
        await cache.put(entry,fresh);
      }
